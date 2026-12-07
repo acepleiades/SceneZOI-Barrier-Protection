@@ -1,0 +1,15 @@
+{
+  "friendlyName": "",
+  "projectName": "SceneZOIBarrierProtection",
+  "description": "Barrier protection controls and attachment for SceneZOI.",
+  "author": "acenetizen",
+  "version": "",
+  "url": "",
+  "assetLocation": "",
+  "dependencies": [
+    "SceneZOI_93C44199",
+    "HZoi_660649D8"
+  ],
+  "assets": [],
+  "nonAssets": []
+}

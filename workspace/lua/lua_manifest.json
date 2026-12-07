@@ -1,0 +1,8 @@
+{
+  "bindings": {
+    "B1": [],
+    "B2": [
+      {"type": "Component", "key": "Stat", "script": "Components.SceneZOIBarrierProtection"}
+    ]
+  }
+}

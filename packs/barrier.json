@@ -1,0 +1,10 @@
+{
+  "schema_version": 3,
+  "id": "barrier_protection",
+  "nodes": [],
+  "extensions": [],
+  "data_files": [
+    {"kind": "participant_policy", "file": "barrier/external.json"},
+    {"kind": "attachment_variant", "file": "barrier/latex.json"}
+  ]
+}

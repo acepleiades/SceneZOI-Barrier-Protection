@@ -1,0 +1,20 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "SceneZOIBarrierProtection",
+	"Description": "Barrier protection controls and attachment for SceneZOI.",
+	"Category": "Other",
+	"CreatedBy": "acenetizen",
+	"CreatedByURL": "",
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"CanContainContent": true,
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": false,
+	"Installed": false,
+	"ModCode": "3548FC0E",
+	"MigrationState": 5,
+	"ContentFlags": 6
+}

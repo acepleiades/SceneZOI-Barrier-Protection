@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "plugins": {
+    "SceneZOIBarrierProtection_3548FC0E": [
+      "Attachments/SK_BarrierProtection_MaleAnatomy.uasset",
+      "Materials/M_BarrierProtection_Latex.uasset"
+    ]
+  }
+}

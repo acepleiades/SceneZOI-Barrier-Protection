@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "barrier_protection.external",
+  "addon_id": "barrier_protection",
+  "body": "male",
+  "rating": "EXPLICIT",
+  "actions": {
+    "vaginal_sex": "actor",
+    "anal_sex": "actor",
+    "fellatio": "target",
+    "deep_throating": "target",
+    "penile_licking": "target"
+  },
+  "variant_id": "barrier_protection.latex"
+}
