@@ -1,8 +1,8 @@
 {
 	"FileVersion": 3,
 	"Version": 1,
-	"VersionName": "1.0",
-	"FriendlyName": "SceneZOIBarrierProtection",
+	"VersionName": "1.0.0",
+	"FriendlyName": "SceneZOI Barrier Protection",
 	"Description": "Barrier protection controls and attachment for SceneZOI.",
 	"Category": "Other",
 	"CreatedBy": "acenetizen",

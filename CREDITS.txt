@@ -1,0 +1,30 @@
+SceneZOI Barrier Protection — asset credits and terms
+
+Genital mesh attribution: Free Blender Model - The Vagrant by Ryan Reos.
+The protected attachment adapts the anatomy mesh credited by HZoi. Its
+skeleton and skin and hair materials are referenced from the separately
+installed HZoi pack, along with any HZoi animations used by scenes.
+
+The anatomy mesh and related third-party material remain subject to their
+own terms. The ArtStation listing identifies the Standard Use License.
+ArtStation's stock-asset terms permit distribution as part of a qualifying
+work subject to the applicable conditions and restrict standalone asset
+redistribution. Any redistribution depends on the license under which the
+asset was obtained and any additional permissions from the rights holder.
+This attribution provides no additional permissions.
+
+Referenced game and ModKit materials remain subject to the applicable inZOI
+and KRAFTON terms. GPL-3.0-only applies to the original add-on code and the
+SceneZOI Lua SDK. See LICENSE for the program license.
+
+Ryan Reos's ArtStation listing
+https://www.artstation.com/marketplace/p/drYjq/free-blender-model-the-vagrant
+
+ArtStation Marketplace Product and Services Agreement
+https://www.artstation.com/marketplace-product-eula
+
+Ryan Reos's Gumroad listing
+https://ryanreos.gumroad.com/l/freemodelmale
+
+inZOI Mods Policy
+https://playinzoi.com/en/clause/mods_policy

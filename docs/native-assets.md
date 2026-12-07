@@ -1,6 +1,6 @@
 # Build the native barrier assets
 
-Barrier Protection owns two ModKit assets under
+Barrier Protection packages two ModKit assets from
 [its native project](../modkit/SceneZOIBarrierProtection_3548FC0E).
 
 - `Attachments/SK_BarrierProtection_MaleAnatomy.uasset` is the skeletal mesh
@@ -67,3 +67,7 @@ For the filtered files listed in `mod_manifest.json`, regenerate each
 Verify the ZIP contains the plugin directory, both dependencies, the native
 declaration patch, and the protected Lua files. The filter audit should list
 exactly two owned assets and a registry-only companion PAK.
+
+Include [LICENSE](../LICENSE) and [CREDITS.txt](../CREDITS.txt) beside
+`mod_manifest.json`. Make the matching editable add-on code and bundled
+SceneZOI Lua SDK source available to recipients under GPL-3.0-only.

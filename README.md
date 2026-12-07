@@ -1,12 +1,12 @@
-# SceneZOI Barrier Protection
+# SceneZOI Barrier Protection 1.0.0
 
-An add-on that simulates a wearable external condom in SceneZOI sessions. It
-requires SceneZOI with participant policies and bottom-dock actions, plus
-HZoi for the shared attachment skeleton and original skin and hair materials.
+An add-on that simulates a wearable external condom in SceneZOI sessions.
 
-Install the cooked add-on beside its dependencies in `Documents/inZOI/Mods`.
-The stock SceneZOI 1.8.4 release predates these two APIs. For this build, use
-the companion SceneZOI test package. [ModKit build guide](docs/native-assets.md)
+## Installation
+
+Install SceneZOI 1.8.5 and HZoi, then extract the cooked add-on ZIP into
+`Documents/inZOI/Mods` alongside both dependencies. HZoi supplies the shared
+attachment skeleton and the skin and hair materials. [SceneZOI downloads](https://acepleiades.github.io/SceneZOI/) · [HZoi download](https://www.patreon.com/skyrimaceanimations/posts/hzoi-public-174452155) · [ModKit build guide](docs/native-assets.md)
 
 A session gets one **ON/OFF** control and one **AUTO** dial per eligible male
 Zoi after the first explicit scene. Switching the main control pins that
@@ -43,3 +43,9 @@ penis, look up the target. Use the event's state for that event, since a later
 or participant is unavailable. `visual_status` can report that the scene
 was unable to display the replacement mesh. The add-on supplies protection
 state and its on-screen controls for other gameplay mods to consume.
+
+## License and credits
+
+The original Barrier Protection code is licensed under GPL-3.0-only, as is
+the bundled SceneZOI Lua SDK. The mesh and other assets retain their
+respective terms. [GPL-3.0 text](LICENSE) · [Asset credits and terms](CREDITS.txt)

@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: GPL-3.0-only
 local addon_id, policy_id = 'barrier_protection', 'barrier_protection.external'
 local requests, clients, characters = {}, {}, {}
 local controlled, now = 1, 100

@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: GPL-3.0-only
 local Client = require("SceneZOIAddon.Client")
 local M = {}
 local addon_id, policy_id = "barrier_protection", "barrier_protection.external"
