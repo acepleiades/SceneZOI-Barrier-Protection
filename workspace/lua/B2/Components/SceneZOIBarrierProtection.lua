@@ -22,14 +22,20 @@ local function button(state, session, id, label, row, auto)
     local value = row.on
     if auto then value = row.auto end
     local previously = state.buttons[session]
-    local key = tostring(value) .. "|" .. display_name(row, id)
+    local name = display_name(row, id)
+    -- Bound actions read their pressed state from the host at presentation time.
+    local key = state.policy_actions and name or tostring(value) .. "|" .. name
     if previously[action_id] == key then return end
     previously[action_id] = key
-    send(state, "set_panel_action", {
+    local action = {
         session_id = session, action_id = action_id, label = label, pressed = value,
-        dock = "bottom", group_id = "participant." .. id, group_label = display_name(row, id),
+        dock = "bottom", group_id = "participant." .. id, group_label = name,
         show_state = true, icon = not auto and "condom" or nil,
-    }, function(reply)
+    }
+    if state.policy_actions then
+        action.policy_control = {policy_id=policy_id, participant_id=id, toggle=auto and "auto" or "enabled"}
+    end
+    send(state, "set_panel_action", action, function(reply)
         if not reply.ok and previously[action_id] == key then previously[action_id] = nil end
     end)
 end
@@ -87,7 +93,7 @@ local function clicked(state, event)
 end
 
 local function reconnect(state, now)
-    state.ready, state.listing = false, nil
+    state.ready, state.listing, state.policy_actions = false, nil, false
     state.callbacks, state.buttons = {}, {}
     state.client = Client.new(addon_id, {
         response = function(reply)
@@ -99,7 +105,7 @@ local function reconnect(state, now)
         event = function(event)
             if not state.ready then return end
             if event.name == "panel_action_clicked" then
-                clicked(state, event)
+                if not state.policy_actions then clicked(state, event) end
             elseif event.name == "session_ended" then
                 state.buttons[event.session_id] = nil
             else
@@ -118,12 +124,15 @@ local function reconnect(state, now)
             retry()
             return
         end
+        state.policy_actions = features.panel_policy_actions == true
         send(state, "register_integration", {capabilities={"panel","attachments"}}, function(registration)
             if not registration.ok then retry(); return end
-            send(state, "subscribe", {scope="all",events={
+            local events = {
                 "node_preparing","node_entered","session_started","session_ended",
-                "panel_action_clicked","addon_control_changed","appearance_changed",
-            }}, function(subscription)
+                "addon_control_changed","appearance_changed",
+            }
+            if not state.policy_actions then events[#events + 1] = "panel_action_clicked" end
+            send(state, "subscribe", {scope="all",events=events}, function(subscription)
                 if not subscription.ok then retry(); return end
                 state.ready, state.next_list = true, os.time() + 5
                 refresh(state)
