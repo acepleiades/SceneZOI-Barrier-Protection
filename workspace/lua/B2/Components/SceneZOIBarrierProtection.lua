@@ -25,8 +25,9 @@ local function button(state, session, id, label, row, auto)
     local name = display_name(row, id)
     -- Bound actions read their pressed state from the host at presentation time.
     local key = state.policy_actions and name or tostring(value) .. "|" .. name
-    if previously[action_id] == key then return end
-    previously[action_id] = key
+    if previously[action_id] and previously[action_id].key == key then return end
+    local registration = {key=key}
+    previously[action_id] = registration
     local action = {
         session_id = session, action_id = action_id, label = label, pressed = value,
         dock = "bottom", group_id = "participant." .. id, group_label = name,
@@ -36,7 +37,7 @@ local function button(state, session, id, label, row, auto)
         action.policy_control = {policy_id=policy_id, participant_id=id, toggle=auto and "auto" or "enabled"}
     end
     send(state, "set_panel_action", action, function(reply)
-        if not reply.ok and previously[action_id] == key then previously[action_id] = nil end
+        if not reply.ok and previously[action_id] == registration then previously[action_id] = nil end
     end)
 end
 
@@ -54,17 +55,24 @@ end
 
 local function refresh(state)
     if state.listing then return end
-    state.listing = true
+    local listing = {events={}}
+    state.listing = listing
     send(state, "list_sessions", {}, function(reply)
+        if state.listing ~= listing then return end
         state.listing = nil
         if not reply.ok then return end
+        local cursor = reply.result.event_cursor
+        local function superseded(id)
+            local event = listing.events[id]
+            return event and (event == true or type(cursor) ~= "number" or event > cursor)
+        end
         local active = {}
         for _, session in ipairs(reply.result.sessions or {}) do
             active[session.id] = true
-            show(state, session)
+            if not superseded(session.id) then show(state, session) end
         end
         for id in pairs(state.buttons) do
-            if not active[id] then state.buttons[id] = nil end
+            if not active[id] and not superseded(id) then state.buttons[id] = nil end
         end
     end)
 end
@@ -104,6 +112,9 @@ local function reconnect(state, now)
         end,
         event = function(event)
             if not state.ready then return end
+            if state.listing and event.session_id then
+                state.listing.events[event.session_id] = event.event_cursor or true
+            end
             if event.name == "panel_action_clicked" then
                 if not state.policy_actions then clicked(state, event) end
             elseif event.name == "session_ended" then
@@ -146,6 +157,7 @@ local function find(id)
     return manager and manager:FindCharacter(id)
 end
 
+---@param self table
 ---@param component FB2StatComponent
 function M.on_tick(self, component)
     local id = component:GetOwnerEntityId()
@@ -156,13 +168,13 @@ function M.on_tick(self, component)
         if not controlled or controlled.Value ~= id.Value then return end
         local owner = find(id)
         if not owner then return end
-        run = {entity_id=id.Value,owner=owner,now=os.time(),serial=0}
+        run = {entity_id=id.Value,owner=owner,binding=self,now=os.time(),serial=0}
         reconnect(run, run.now)
         return
     end
     local owner, now = find(id), os.time()
     if not owner then return end
-    run.owner = owner
+    run.owner, run.binding = owner, self
     if run.reconnect_at and now >= run.reconnect_at then reconnect(run, now) end
     run.client:tick(math.max(0, math.min(now-run.now, 2)), owner)
     run.now = now
@@ -181,10 +193,9 @@ function M.on_lua_message(self, component, kind, content)
     end
 end
 
----@param component FB2StatComponent
-function M.on_end(self, component)
-    local id = component:GetOwnerEntityId()
-    if run and id and id.Value == run.entity_id then run = nil end
+---@param self table
+function M.on_end(self)
+    if run and run.binding == self then run = nil end
 end
 
 return M
