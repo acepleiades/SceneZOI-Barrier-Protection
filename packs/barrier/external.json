@@ -2,6 +2,7 @@
   "schema_version": 1,
   "id": "barrier_protection.external",
   "addon_id": "barrier_protection",
+  "delegates": ["scenezoi.pregnancy"],
   "body": "male",
   "rating": "EXPLICIT",
   "actions": {

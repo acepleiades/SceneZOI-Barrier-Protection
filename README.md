@@ -4,7 +4,7 @@ An add-on that simulates a wearable external condom in SceneZOI sessions.
 
 ## Installation
 
-Install SceneZOI 1.8.5 and HZoi, then extract the cooked add-on ZIP into
+For the released 1.0.0 ZIP, install SceneZOI 1.8.5 or later and HZoi, then extract the ZIP into
 `Documents/inZOI/Mods` alongside both dependencies. HZoi supplies the shared
 attachment skeleton and the skin and hair materials. [SceneZOI downloads](https://acepleiades.github.io/SceneZOI/) · [HZoi download](https://www.patreon.com/skyrimaceanimations/posts/hzoi-public-174452155) · [ModKit build guide](docs/native-assets.md)
 
@@ -43,6 +43,13 @@ penis, look up the target. Use the event's state for that event, since a later
 or participant is unavailable. `visual_status` can report that the scene
 was unable to display the replacement mesh. The add-on supplies protection
 state and its on-screen controls for other gameplay mods to consume.
+
+The source policy authorizes SceneZOI Pregnancy (`scenezoi.pregnancy`) as its
+only delegate. On a compatible host, Pregnancy can request a protection change
+after an agreement. Barrier Protection owns the policy and the player's
+**ON/OFF** and **AUTO** controls. A request can take time to apply, so read
+the committed policy state when evaluating an encounter.
+[Participant action policies](https://github.com/acepleiades/SceneZOI/blob/main/docs/addons.md#participant-action-policies)
 
 ## License and credits
 
