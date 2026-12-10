@@ -32,7 +32,7 @@ local function button(state, session, id, label, row, auto)
     local action = {
         session_id = session, action_id = action_id, label = label, pressed = value,
         dock = "bottom", group_id = "participant." .. id, group_label = name,
-        show_state = true, icon = not auto and "condom" or nil,
+        content_rating = "EXPLICIT", show_state = true, icon = not auto and "condom" or nil,
     }
     if state.policy_actions then
         action.policy_control = {policy_id=policy_id, participant_id=id, toggle=auto and "auto" or "enabled"}

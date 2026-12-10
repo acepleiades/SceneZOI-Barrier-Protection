@@ -4,16 +4,16 @@ An add-on that simulates a wearable external condom in SceneZOI sessions.
 
 ## Installation
 
-Install SceneZOI 1.9.0 or later and HZoi, then extract the Barrier Protection
+Install SceneZOI 1.9.1 or later and HZoi, then extract the Barrier Protection
 release ZIP into `Documents/inZOI/Mods` alongside both dependencies and restart
 inZOI. HZoi supplies the shared attachment skeleton and the skin and hair
 materials. [Barrier Protection download](https://github.com/acepleiades/SceneZOI-Barrier-Protection/releases/latest) · [SceneZOI downloads](https://acepleiades.github.io/SceneZOI/) · [HZoi download](https://www.patreon.com/skyrimaceanimations/posts/hzoi-public-174452155) · [ModKit build guide](docs/native-assets.md)
 
-A session gets one **ON/OFF** control and one **AUTO** dial per eligible male
-Zoi after the first explicit scene. The controls apply to the current pair.
-Setting AUTO restores that pair's automatic policy and preserves decisions
-with other partners. When the current scene has ambiguous contacts, the
-controls are unavailable.
+In an explicit scene, each eligible male Zoi gets an **ON/OFF** control and
+an **AUTO** dial. You can use the controls with the other Zoi in a two-Zoi
+scene even when the action defaults to OFF. In group scenes the controls
+require a unique current partner. Setting AUTO restores that pair's automatic
+policy and preserves decisions with other partners.
 
 ## Automatic defaults
 
@@ -23,8 +23,10 @@ controls are unavailable.
 | `fellatio`, `deep_throating`, `penile_licking` | target |
 
 AUTO uses the current action and its roles. For this device, other actions
-default to OFF. A dental dam is the corresponding barrier for cunnilingus and
-anilingus, including the equivalent licking actions in SceneZOI. A barrier
+default to OFF. SceneZOI Pregnancy defaults to OFF for a pair when a Zoi
+already knows she is pregnant. A manual choice takes precedence. A dental dam
+is the corresponding barrier for cunnilingus and anilingus, including the
+equivalent licking actions in SceneZOI. A barrier
 changed between people can be used on shared toys. This mod represents the
 external condom only. The defaults implement game behavior and do not
 estimate health outcomes.

@@ -71,6 +71,11 @@ local newer = snapshot('scene.one','Current name',true,8)
 newer.name = 'node_entered'
 client.callbacks.event(newer)
 assert(panel_requests('scene.one')==4,'Two wearers get independent controls')
+for _, request in ipairs(requests) do
+    if request.operation == 'set_panel_action' then
+        assert(request.args.content_rating == 'EXPLICIT', 'Both controls are exclusive to explicit scenes')
+    end
+end
 local start = #requests
 reply(first_list, {event_cursor=7,sessions={snapshot('scene.one','Old name',false,7)}})
 assert(panel_requests('scene.one',start)==0, 'A delayed list reply must not overwrite a newer player label')
