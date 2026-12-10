@@ -5,6 +5,9 @@
   "delegates": ["scenezoi.pregnancy"],
   "body": "male",
   "rating": "EXPLICIT",
+  "player_scope": {
+    "pair_actions": ["vaginal_sex"]
+  },
   "actions": {
     "vaginal_sex": "actor",
     "anal_sex": "actor",

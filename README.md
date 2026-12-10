@@ -1,17 +1,18 @@
-# SceneZOI Barrier Protection 1.0.0
+# SceneZOI Barrier Protection
 
 An add-on that simulates a wearable external condom in SceneZOI sessions.
 
 ## Installation
 
-For the released 1.0.0 ZIP, install SceneZOI 1.8.5 or later and HZoi, then extract the ZIP into
+For the 1.1.0 ZIP, install SceneZOI 1.9.0 or later and HZoi, then extract the ZIP into
 `Documents/inZOI/Mods` alongside both dependencies. HZoi supplies the shared
 attachment skeleton and the skin and hair materials. [SceneZOI downloads](https://acepleiades.github.io/SceneZOI/) · [HZoi download](https://www.patreon.com/skyrimaceanimations/posts/hzoi-public-174452155) · [ModKit build guide](docs/native-assets.md)
 
 A session gets one **ON/OFF** control and one **AUTO** dial per eligible male
-Zoi after the first explicit scene. Switching the main control pins that
-Zoi's choice until AUTO is turned back on or the session ends. The protection
-decision is applied during scene preparation.
+Zoi after the first explicit scene. The controls apply to the current pair.
+Setting AUTO restores that pair's automatic policy and preserves decisions
+with other partners. When the current scene has ambiguous contacts, the
+controls are unavailable.
 
 ## Automatic defaults
 

@@ -28,8 +28,8 @@ Copy `workspace/lua` there, and copy the SceneZOI SDK's `lua/SceneZOIAddon`
 directory under `workspace/lua/B2`.
 
 Generate the native declaration patch with the matching SceneZOI checkout.
-Use a framework build that supports `delegates` in participant policies when
-staging the [external policy](../packs/barrier/external.json) from this checkout.
+Use a SceneZOI build with `participant_policy_player_scope` when staging the
+[external policy](../packs/barrier/external.json) from this checkout.
 Use PowerShell to set the locations for your machine and choose a fresh build
 directory.
 
