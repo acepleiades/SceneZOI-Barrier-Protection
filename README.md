@@ -1,19 +1,37 @@
 # SceneZOI Barrier Protection
 
-An add-on that simulates a wearable external condom in SceneZOI sessions.
+Add a visible condom to compatible SceneZOI scenes. Let AUTO follow the action,
+or switch protection on and off from the scene panel.
 
 ## Installation
 
-Install SceneZOI 1.9.1 or later and HZoi, then extract the Barrier Protection
-release ZIP into `Documents/inZOI/Mods` alongside both dependencies and restart
-inZOI. HZoi supplies the shared attachment skeleton and the skin and hair
-materials. [Barrier Protection download](https://github.com/acepleiades/SceneZOI-Barrier-Protection/releases/latest) · [SceneZOI downloads](https://acepleiades.github.io/SceneZOI/) · [HZoi download](https://www.patreon.com/skyrimaceanimations/posts/hzoi-public-174452155) · [ModKit build guide](docs/native-assets.md)
+1. Install SceneZOI **1.9.1 or newer** and the HZoi pack. HZoi supplies the
+   shared attachment skeleton and the skin and hair materials.
+   [SceneZOI download](https://acepleiades.github.io/SceneZOI/) ·
+   [HZoi download](https://www.patreon.com/skyrimaceanimations/posts/hzoi-public-174452155)
+2. Close inZOI and extract the Windows Barrier Protection ZIP into
+   `Documents/inZOI/Mods`. When upgrading, replace the previous
+   `SceneZOIBarrierProtection_3548FC0E` folder. Launch inZOI and enable all
+   three mods in the game's Mod Manager.
+   [Nexus Mods](https://www.nexusmods.com/inzoi/mods/1991) ·
+   [GitHub releases](https://github.com/acepleiades/SceneZOI-Barrier-Protection/releases/latest)
 
-In an explicit scene, each eligible male Zoi gets an **ON/OFF** control and
-an **AUTO** dial. You can use the controls with the other Zoi in a two-Zoi
-scene even when the action defaults to OFF. In group scenes the controls
-require a unique current partner. Setting AUTO restores that pair's automatic
-policy and preserves decisions with other partners.
+## In game
+
+- In explicit scenes, look at the bottom right of Scene Mode for the
+  **ON/OFF** button and **AUTO** dial. With several eligible male Zois, the
+  controls appear in a scrollable list by name.
+- Click **ON/OFF** to take over for the current pair. Turning **AUTO** off
+  holds the current value. Turning it back on reapplies the pair's automatic
+  setting and preserves choices with other partners.
+- In a two-Zoi scene, you can turn protection on manually even when the
+  action defaults to OFF. In group scenes, a control needs a unique current
+  partner and the player must control one of the two Zois in that pair.
+- A manual OFF choice during vaginal sex carries across the pair's later
+  supported actions. Choosing OFF during another action or its lead-in keeps
+  that choice scoped to non-vaginal activity. SceneZOI Pregnancy can ask for
+  a decision when that pair enters a vaginal scene.
+  [SceneZOI Pregnancy](https://github.com/acepleiades/SceneZOI-Pregnancy)
 
 ## Automatic defaults
 
@@ -24,35 +42,41 @@ policy and preserves decisions with other partners.
 
 AUTO uses the current action and its roles. For this device, other actions
 default to OFF. SceneZOI Pregnancy defaults to OFF for a pair when a Zoi
-already knows she is pregnant. A manual choice takes precedence. A dental dam
-is the corresponding barrier for cunnilingus and anilingus, including the
-equivalent licking actions in SceneZOI. A barrier
-changed between people can be used on shared toys. This mod represents the
-external condom only. The defaults implement game behavior and do not
-estimate health outcomes.
-[CDC guidance on condoms](https://www.cdc.gov/condom-use/) ·
-[CDC guidance on oral sex and barriers](https://www.cdc.gov/sti/about/about-sti-risk-and-oral-sex.html/)
+already knows she is pregnant. A manual choice takes precedence.
 
 ## Integration
 
-Read the copy of `participant_policies["barrier_protection.external"]`
-that SceneZOI includes with each `node_entered` and `task_completed` event.
-The `participants` object is keyed by Zoi ID (a string), and each row has
-`on` and `auto`. The participant's `on` is the simulated protection state.
-For coital and anal penetration, look up the actor; for oral contact with a
-penis, look up the target. Use the event's state for that event, since a later
-`get_session` can already describe a different scene. Use
-`get_session` to query the live state. A missing state means this dependency
-or participant is unavailable. If the skeleton differs, the scene keeps
-the pack's attachment and `on` still reports protection for gameplay.
-Use `visual_status` to check whether the mesh swap succeeded.
+Read the `participant_policies["barrier_protection.external"]` snapshot on
+the `node_entered` or `task_completed` event you are evaluating. Its
+`participants` object is keyed by Zoi ID (a string). Look up the actor for
+vaginal or anal sex and the target for the supported oral actions. The row's
+`on` value is the committed gameplay state. A missing row means protection
+is unknown. Use `get_session` for the latest state and the copied event
+snapshot for the state at a specific completion.
 
-The source policy authorizes SceneZOI Pregnancy (`scenezoi.pregnancy`) as its
-only delegate. On a compatible host, Pregnancy can request a protection change
-after an agreement. Barrier Protection owns the policy and the player's
-**ON/OFF** and **AUTO** controls. A request can take time to apply, so read
-the committed policy state when evaluating an encounter.
+The visual replacement checks the skeleton required by the active attachment
+track or base mesh. On a mismatch, SceneZOI selects the next compatible
+attachment, usually the scene's original. Gameplay can still read `on = true`.
+`visual_status` describes variant selection or a compatibility failure.
+Clothing and native mesh readiness also affect what the player sees.
+
+The [policy declaration](packs/barrier/external.json) authorizes SceneZOI
+Pregnancy (`scenezoi.pregnancy`) as its only delegate. Pregnancy can request a
+change for the pair after an agreement. Barrier Protection owns the policy
+and the player's controls. A request can take time to apply, so wait for the
+committed state before applying a consequence.
+[Pregnancy's event handling](https://github.com/acepleiades/SceneZOI-Pregnancy/blob/main/workspace/lua/B2/SceneZOIPregnancy/AttemptQueue.lua) ·
 [Participant action policies](https://github.com/acepleiades/SceneZOI/blob/main/docs/addons.md#participant-action-policies)
+
+## Use this project as an example
+
+- The [Lua component](workspace/lua/B2/Components/SceneZOIBarrierProtection.lua)
+  subscribes to sessions started by other mods and binds grouped dock controls
+  to a participant policy. Both controls declare `content_rating = "EXPLICIT"`.
+- The [policy declaration](packs/barrier/external.json) picks the wearer by
+  action and applies a [replacement variant](packs/barrier/latex.json). The
+  variant uses shared crotch coverage and HZoi's compatible skeleton and
+  material profile. [Native assets and build guide](docs/native-assets.md)
 
 ## License and credits
 
