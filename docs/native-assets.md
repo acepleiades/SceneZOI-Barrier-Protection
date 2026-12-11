@@ -28,9 +28,9 @@ Copy this checkout's `workspace/lua` into the registered project's workspace.
 Copy `sdk/lua/SceneZOIAddon` from the matching SceneZOI checkout into that
 project's `workspace/lua/B2`.
 
-Use SceneZOI 1.9.1 or newer. Its host scopes the controls to the current pair
-and supports the two-Zoi fallback when an explicit scene has no listed
-policy action. Generate the native declaration patch from this checkout's
+Use SceneZOI 1.10.0 or newer for its `panel_action_presentation` and
+`participant_policy_toggle_scopes` capabilities. Generate
+the native declaration patch, including the pack-owned icon, from this checkout's
 [pack manifest](../packs/barrier.json). Run these PowerShell commands from
 the repository root with your ModKit location and a fresh export directory.
 

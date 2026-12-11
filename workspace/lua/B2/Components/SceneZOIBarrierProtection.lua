@@ -25,18 +25,16 @@ local function button(state, session, id, label, row, auto)
     local previously = state.buttons[session]
     local name = display_name(row, id)
     -- Bound actions read their pressed state from the host at presentation time.
-    local key = state.policy_actions and name or tostring(value) .. "|" .. name
-    if previously[action_id] and previously[action_id].key == key then return end
-    local registration = {key=key}
+    if previously[action_id] and previously[action_id].name == name then return end
+    local registration = {name=name}
     previously[action_id] = registration
     local action = {
         session_id = session, action_id = action_id, label = label, pressed = value,
         dock = "bottom", group_id = "participant." .. id, group_label = name,
-        content_rating = "EXPLICIT", show_state = true, icon = not auto and "condom" or nil,
+        content_rating = "EXPLICIT", show_state = true, group_layout = "adaptive",
+        control_style = auto and "dial" or "icon_toggle", icon = not auto and "barrier_protection.condom" or nil,
+        policy_control = {policy_id=policy_id, participant_id=id, toggle=auto and "auto" or "enabled"},
     }
-    if state.policy_actions then
-        action.policy_control = {policy_id=policy_id, participant_id=id, toggle=auto and "auto" or "enabled"}
-    end
     send(state, "set_panel_action", action, function(reply)
         if not reply.ok and previously[action_id] == registration then previously[action_id] = nil end
     end)
@@ -78,31 +76,8 @@ local function refresh(state)
     end)
 end
 
-local function clicked(state, event)
-    local action = event.panel_action and event.panel_action.action_id or ""
-    local prefix, wearer = action:match("^([ab]_[a-z]+)%.(%d+)$")
-    if prefix ~= "a_protect" and prefix ~= "b_auto" then return end
-    local policy = (event.participant_policies or {})[policy_id]
-    local row = policy and policy.visible and policy.participants[wearer]
-    if not row then return end
-    local mode = row.on and "off" or "on"
-    if prefix == "b_auto" then
-        mode = not row.auto and "auto" or (row.on and "on" or "off")
-    end
-    send(state, "set_participant_policy", {
-        session_id = event.session_id, participant_id = wearer, policy_id = policy_id, mode = mode,
-    }, function(reply)
-        if not reply.ok then
-            state.next_list = 0
-            if reply.code ~= "session_not_ready" and reply.code ~= "session_not_found" then
-                print("[SceneZOI Barrier Protection]", "Toggle", reply.code)
-            end
-        end
-    end)
-end
-
-local function reconnect(state, now)
-    state.ready, state.listing, state.policy_actions = false, nil, false
+local function reconnect(state)
+    state.ready, state.listing = false, nil
     state.callbacks, state.buttons = {}, {}
     state.client = Client.new(addon_id, {
         response = function(reply)
@@ -116,9 +91,7 @@ local function reconnect(state, now)
             if state.listing and event.session_id then
                 state.listing.events[event.session_id] = event.event_cursor or true
             end
-            if event.name == "panel_action_clicked" then
-                if not state.policy_actions then clicked(state, event) end
-            elseif event.name == "session_ended" then
+            if event.name == "session_ended" then
                 state.buttons[event.session_id] = nil
             else
                 show(state, event)
@@ -132,18 +105,17 @@ local function reconnect(state, now)
     end
     send(state, "get_version", {}, function(version)
         local features = version.ok and version.result.features
-        if not features or not features.participant_policies or not features.panel_action_layouts then
+        if not features or features.panel_action_presentation ~= 1 or features.participant_policy_toggle_scopes ~= 1
+            or features.panel_policy_actions ~= true then
             retry()
             return
         end
-        state.policy_actions = features.panel_policy_actions == true
         send(state, "register_integration", {capabilities={"panel","attachments"}}, function(registration)
             if not registration.ok then retry(); return end
             local events = {
                 "node_preparing","node_entered","session_started","session_ended",
                 "addon_control_changed","appearance_changed",
             }
-            if not state.policy_actions then events[#events + 1] = "panel_action_clicked" end
             send(state, "subscribe", {scope="all",events=events}, function(subscription)
                 if not subscription.ok then retry(); return end
                 state.ready, state.next_list = true, os.time() + 5
@@ -170,13 +142,13 @@ function M.on_tick(self, component)
         local owner = find(id)
         if not owner then return end
         run = {entity_id=id.Value,owner=owner,binding=self,now=os.time(),serial=0}
-        reconnect(run, run.now)
+        reconnect(run)
         return
     end
     local owner, now = find(id), os.time()
     if not owner then return end
     run.owner, run.binding = owner, self
-    if run.reconnect_at and now >= run.reconnect_at then reconnect(run, now) end
+    if run.reconnect_at and now >= run.reconnect_at then reconnect(run) end
     run.client:tick(math.max(0, math.min(now-run.now, 2)), owner)
     run.now = now
     if run.ready and now >= run.next_list then

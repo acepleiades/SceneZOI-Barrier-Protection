@@ -6,7 +6,9 @@
   "body": "male",
   "rating": "EXPLICIT",
   "player_scope": {
-    "pair_actions": ["vaginal_sex"]
+    "pair_actions": ["vaginal_sex"],
+    "on": "pair",
+    "off": "by_action"
   },
   "actions": {
     "vaginal_sex": "actor",

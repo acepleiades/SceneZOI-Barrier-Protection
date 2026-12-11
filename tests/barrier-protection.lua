@@ -42,7 +42,7 @@ local function reply(request, result, ok)
     request.client.callbacks.response({request_id=request.id,ok=ok~=false,result=result or {}})
 end
 local function subscribe(bound)
-    reply(latest('get_version'), {features={participant_policies=true,panel_action_layouts=true,panel_policy_actions=bound}})
+    reply(latest('get_version'), {features={participant_policy_toggle_scopes=1,panel_action_presentation=1,panel_policy_actions=bound}})
     reply(latest('register_integration'))
     reply(latest('subscribe'))
 end
@@ -74,6 +74,9 @@ assert(panel_requests('scene.one')==4,'Two wearers get independent controls')
 for _, request in ipairs(requests) do
     if request.operation == 'set_panel_action' then
         assert(request.args.content_rating == 'EXPLICIT', 'Both controls are exclusive to explicit scenes')
+        assert(request.args.group_layout == 'adaptive')
+        if request.args.control_style == 'dial' then assert(not request.args.icon)
+        else assert(request.args.control_style == 'icon_toggle' and request.args.icon == 'barrier_protection.condom') end
     end
 end
 local start = #requests
@@ -108,20 +111,18 @@ barrier.on_end(first, first_stat)
 controlled = 2
 barrier.on_tick(other, other_stat)
 assert(#clients==2 and latest('get_version').owner==characters[2], 'An invalidated native ID must still release its own binding')
-subscribe(false)
-local legacy = clients[2]
-local scene = snapshot('scene.two','Wearer',true,15)
-scene.name='node_entered'
-legacy.callbacks.event(scene)
-local clicked = snapshot('scene.two','Wearer',true,16)
-clicked.name,clicked.panel_action = 'panel_action_clicked',{action_id='a_protect.1'}
-legacy.callbacks.event(clicked)
-assert(latest('set_participant_policy').args.mode=='off', 'Legacy host still pins from its clicked snapshot')
+local previous_count = #requests
+reply(latest('get_version'), {features={panel_action_layouts=1,panel_policy_actions=true}})
+assert(#requests==previous_count, 'A mismatched host cannot register unscoped controls')
+now = now + 6
+barrier.on_tick(other, other_stat)
+subscribe(true)
+local active = clients[#clients]
 barrier.on_end(first, first_stat)
 barrier.on_tick(other, other_stat)
-assert(#clients==2, 'Late teardown from a retired owner cannot clear the current binding')
-legacy.callbacks.instance_changed('old.host','new.host')
+assert(#clients==3, 'Late teardown from a retired owner cannot clear the current binding')
+active.callbacks.instance_changed('old.host','new.host')
 now = now + 1
 barrier.on_tick(other, other_stat)
-assert(#clients==3 and latest('get_version').owner==characters[2], 'Host restart renegotiates the current owner')
-print('Barrier Protection passed: out-of-order snapshots, independent wearers, owner unload, host restart and legacy clicks.')
+assert(#clients==4 and latest('get_version').owner==characters[2], 'Host restart renegotiates the current owner')
+print('Barrier Protection passed: out-of-order snapshots, independent wearers, owner unload, host restart and capability checks.')

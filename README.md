@@ -5,7 +5,8 @@ or switch protection on and off from the scene panel.
 
 ## Installation
 
-1. Install SceneZOI **1.9.1 or newer** and the HZoi pack. HZoi supplies the
+1. For Barrier Protection **1.2.0**, install SceneZOI **1.10.0** or newer
+   and the HZoi pack. HZoi supplies the
    shared attachment skeleton and the skin and hair materials.
    [SceneZOI download](https://acepleiades.github.io/SceneZOI/) ·
    [HZoi download](https://www.patreon.com/skyrimaceanimations/posts/hzoi-public-174452155)
@@ -72,11 +73,17 @@ committed state before applying a consequence.
 
 - The [Lua component](workspace/lua/B2/Components/SceneZOIBarrierProtection.lua)
   subscribes to sessions started by other mods and binds grouped dock controls
-  to a participant policy. Both controls declare `content_rating = "EXPLICIT"`.
+  to a participant policy. The button selects
+  the pack's [condom icon](packs/barrier/condom.json). The AUTO control requests
+  a dial. Both request the adaptive participant layout and an explicit-scene filter.
 - The [policy declaration](packs/barrier/external.json) picks the wearer by
-  action and applies a [replacement variant](packs/barrier/latex.json). The
+  action, declares how manual ON and OFF choices carry to the next action,
+  and applies a [replacement variant](packs/barrier/latex.json). The
   variant uses shared crotch coverage and HZoi's compatible skeleton and
   material profile. [Native assets and build guide](docs/native-assets.md)
+
+SceneZOI 1.10.0 exposes both capabilities used by this add-on,
+`panel_action_presentation` and `participant_policy_toggle_scopes`.
 
 ## License and credits
 

@@ -4,6 +4,7 @@
   "nodes": [],
   "extensions": [],
   "data_files": [
+    {"kind": "panel_icon", "file": "barrier/condom.json"},
     {"kind": "participant_policy", "file": "barrier/external.json"},
     {"kind": "attachment_variant", "file": "barrier/latex.json"}
   ]
