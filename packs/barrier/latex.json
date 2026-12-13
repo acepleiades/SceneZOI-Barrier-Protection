@@ -4,7 +4,6 @@
   "label": "Pale Pink Latex Barrier",
   "body": "male",
   "body_age": "Adult",
-  "growth_steps": ["Youth", "Adult", "Old", "Elderly"],
   "attachment": {
     "mesh": "/SceneZOIBarrierProtection_3548FC0E/Attachments/SK_BarrierProtection_MaleAnatomy.SK_BarrierProtection_MaleAnatomy",
     "socket": "pelvis",
