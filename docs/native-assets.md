@@ -17,6 +17,12 @@ can follow the pack's original attachment tracks. Its `Penis_001` and
 slot uses the add-on's own shader. The original HZoi assets stay in that
 dependency's package. [Variant declaration](../packs/barrier/latex.json)
 
+The variant selects a male body with `body_age: "Adult"`. It has no
+`growth_steps` list. Scene and role checks still run independently.
+SceneZOI applies the replacement only to an existing body-region attachment
+whose animation track or base mesh accepts the replacement skeleton.
+See [attachment variants](https://github.com/acepleiades/SceneZOI/blob/main/docs/appearance-variants.md#temporary-attachment-variants-from-integrations).
+
 ## Stage and cook
 
 Use the registered `SceneZOIBarrierProtection_3548FC0E` project in ModKit.
@@ -28,9 +34,14 @@ Copy this checkout's `workspace/lua` into the registered project's workspace.
 Copy `sdk/lua/SceneZOIAddon` from the matching SceneZOI checkout into that
 project's `workspace/lua/B2`.
 
-Use SceneZOI 1.10.0 or newer for its `panel_action_presentation` and
-`participant_policy_toggle_scopes` capabilities. Generate
-the native declaration patch, including the pack-owned icon, from this checkout's
+For the 1.2.1 build use the [matching framework and pack](../README.md#installation).
+The catalog builder uses the registered project's `Meta/*.mod` file to
+create a new declaration patch. For an isolated staging copy without
+that file or an existing patch, set `workspace/native_version.json` to
+`{"version":"<LastModified>"}` using the registered project's ModKit build
+string.
+
+Generate the native declaration patch, including the pack-owned icon, from this checkout's
 [pack manifest](../packs/barrier.json). Run these PowerShell commands from
 the repository root with your ModKit location and a fresh export directory.
 
@@ -81,7 +92,8 @@ SceneZOI and HZoi in `Dependencies`, and that their assets stay in their
 separate installs. Check for the native declaration patch and protected Lua
 files in the filtered folder.
 
-Include [LICENSE](../LICENSE) and [CREDITS.txt](../CREDITS.txt) beside
+Include [LICENSE](../LICENSE) as `LICENSE.txt`, [CREDITS.txt](../CREDITS.txt)
+and a `SOURCE.txt` identifying the version and source commit beside
 `mod_manifest.json`. Put the `SceneZOIBarrierProtection_3548FC0E` folder at
 the top level of the ZIP. Make the matching editable add-on code and bundled
 SceneZOI Lua SDK source available to recipients under GPL-3.0-only.
@@ -95,7 +107,10 @@ mocks the native runtime and the SceneZOI SDK.
 
 In a disposable save with the packaged dependencies, check a compatible
 attachment switch in an explicit scene, a two-Zoi scene with no listed
-policy action, and a transition back to a general scene. In a group scene,
+policy action, and a transition back to a General scene. The controls
+should disappear even if the session still has a policy record. Check
+that an OFF click on a non-vaginal action becomes inactive at vaginal
+entry. An ON click follows the pair across both actions. In a group scene,
 check that a manual change stays with its pair. With an incompatible
 skeleton, confirm that the base attachment remains in place while the
 committed policy still reports `on = true`.
