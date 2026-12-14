@@ -5,7 +5,7 @@ or switch protection on and off from the scene panel.
 
 ## Installation
 
-1. For Barrier Protection **1.2.0**, install SceneZOI **1.10.0** or newer
+1. For Barrier Protection **1.2.1**, install SceneZOI **1.10.0** or newer
    and the HZoi pack. HZoi supplies the
    shared attachment skeleton and the skin and hair materials.
    [SceneZOI download](https://acepleiades.github.io/SceneZOI/) ·
