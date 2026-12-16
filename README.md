@@ -6,7 +6,7 @@ or switch protection on and off from the scene panel.
 ## Installation
 
 1. For the **1.2.1** update, use **SceneZOI 1.11.3** and the **HZoi 1.6.1**
-   player pack together. HZoi supplies the shared attachment skeleton and
+   content pack together. HZoi supplies the shared attachment skeleton and
    skin and hair materials, even when another pack provides the scene.
    The separate [HZoi Reference](https://github.com/acepleiades/HZoi-Reference)
    uses placeholder animations and silent audio for authors.
@@ -16,7 +16,7 @@ or switch protection on and off from the scene panel.
    `Documents/inZOI/Mods`. When upgrading, replace the previous
    `SceneZOIBarrierProtection_3548FC0E` folder. Check that `mod_manifest.json`
    sits directly inside it. Launch inZOI and enable all three mods in Mod Manager.
-   [Nexus Mods](https://www.nexusmods.com/inzoi/mods/1991) ·
+   [Download Barrier Protection](https://acepleiades.github.io/SceneZOI-Barrier-Protection/) ·
    [GitHub releases](https://github.com/acepleiades/SceneZOI-Barrier-Protection/releases/latest)
 
 ## In game

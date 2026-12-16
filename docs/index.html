@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="pageTitle">SceneZOI Barrier Protection — Condom add-on for inZOI</title>
+  <meta name="description" content="Download Barrier Protection for inZOI. Add visible condoms to SceneZOI scenes, switch protection on or off for each pair, or let AUTO follow the action." data-i18n="pageDescription" data-i18n-attribute="content">
+  <meta name="theme-color" content="#f2f3ff">
+  <meta property="og:title" content="SceneZOI Barrier Protection">
+  <meta property="og:description" content="A free condom add-on for inZOI. Choose protection for each pair or let AUTO follow the action." data-i18n="socialDescription" data-i18n-attribute="content">
+  <meta property="og:image" content="https://acepleiades.github.io/SceneZOI-Barrier-Protection/site-assets/barrier-protection.png">
+  <meta property="og:image:alt" content="SceneZOI Barrier Protection / Condom" data-i18n="socialAlt" data-i18n-attribute="content">
+  <link rel="canonical" href="https://acepleiades.github.io/SceneZOI-Barrier-Protection/">
+  <link rel="preload" href="site-assets/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="site-assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="site-assets/icon.svg">
+  <link rel="stylesheet" href="site-assets/site.css">
+  <script src="site-assets/language.js" defer></script>
+  <script src="site-assets/site.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .8A11.5 11.5 0 0 0 8.36 23.2c.58.11.79-.25.79-.56v-2.15c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.11-.75.41-1.26.74-1.55-2.57-.29-5.27-1.28-5.27-5.72 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.77.12 3.06.74.81 1.19 1.84 1.19 3.1 0 4.45-2.71 5.42-5.29 5.71.42.36.79 1.06.79 2.14v3.2c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .8Z"/>
+    </symbol>
+    <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 20.5v-1a6.5 5 0 0 1 6.5-5h2a6.5 5 0 0 1 6.5 5v1"/></symbol>
+    <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="7.5" r="3.7"/><path d="M2 20v-1.3a6 5 0 0 1 6-4.5h2a6 5 0 0 1 6 4.5V20M16 4a3.6 3.6 0 0 1 0 7m2 3.3c2.4.4 4 2 4 4.2V20"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="puzzle" viewBox="0 0 24 24"><path d="M3 6h5a3 3 0 1 1 5 0h5v5a3 3 0 1 1 0 5v5h-5a3 3 0 1 0-5 0H3v-5a3 3 0 1 0 0-5Z"/></symbol>
+    <symbol id="auto" viewBox="0 0 24 24"><path d="M3 10a9 9 0 0 1 15.6-4L21 9m0-5v5h-5M21 14a9 9 0 0 1-15.6 4L3 15m0 5v-5h5"/></symbol>
+    <symbol id="toggle" viewBox="0 0 24 24"><rect x="1.5" y="5.5" width="21" height="13" rx="6.5"/><circle cx="15.8" cy="12" r="3.4" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.8 13C-3 5.8 6.9-.8 12 6.1 17.1-.8 27 5.8 20.2 13Z"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M21.5 11.5a9.5 9 0 0 1-13.6 8.1L3 21l1.3-4.3A9.5 9 0 1 1 21.5 11.5Z"/><path d="M7.8 11.5h.1m4.1 0h.1m4.1 0h.1" stroke-width="2.8"/></symbol>
+    <symbol id="star" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 0C18 12 20 14 32 16 20 18 18 20 16 32 14 20 12 18 0 16 12 14 14 12 16 0Z"/></symbol>
+  </svg>
+  <a data-i18n="skip" class="skip" href="#download-link">Skip to download</a>
+  <header class="mast wrap">
+    <a class="wordmark" href="https://acepleiades.github.io/SceneZOI/" aria-label="SceneZOI home" data-i18n="home" data-i18n-attribute="aria-label">Scene<span>ZOI</span></a>
+    <div class="language-picker" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M2.5 12h19"/></svg>
+      <label for="site-language" data-i18n="language">Language</label>
+      <select id="site-language"></select>
+      <svg class="chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+    </div>
+    <nav aria-label="On this page" data-i18n="nav" data-i18n-attribute="aria-label">
+      <a href="#controls" data-i18n="how">How it works</a>
+      <a href="#install" data-i18n="install">Installation</a>
+      <a href="#faq" data-i18n="faq">FAQ</a>
+      <a class="github" aria-label="GitHub repository" data-i18n="repo" data-i18n-attribute="aria-label" href="https://github.com/acepleiades/SceneZOI-Barrier-Protection"><svg aria-hidden="true"><use href="#github"/></svg><span>GitHub</span><svg class="ext" aria-hidden="true"><use href="#external"/></svg></a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <header class="hero">
+        <div class="art" aria-hidden="true">
+          <img src="site-assets/barrier-protection.png" width="1672" height="941" fetchpriority="high" alt="">
+          <svg class="shine s1"><use href="#star"/></svg><svg class="shine s2"><use href="#star"/></svg>
+          <svg class="shine s3"><use href="#star"/></svg><svg class="shine s4"><use href="#star"/></svg>
+        </div>
+        <div class="intro">
+          <div class="byline"><span><svg aria-hidden="true"><use href="#puzzle"/></svg><span data-i18n="addon">inZOI add-on</span></span><span data-i18n="author" class="by">by <a href="https://www.patreon.com/skyrimaceanimations">acenetizen</a></span></div>
+          <h1>Barrier Protection</h1>
+          <p data-i18n="lead" class="lead">Add a visible condom to SceneZOI scenes. Choose when to use it or let AUTO follow the action.</p>
+          <div class="get">
+            <a id="download-link" href="https://github.com/acepleiades/SceneZOI-Barrier-Protection/releases/download/v1.2.1/SceneZOI-Barrier-Protection-1.2.1.zip" aria-describedby="file-info"><svg aria-hidden="true"><use href="#download"/></svg><span data-i18n="download">Download for Windows</span></a>
+            <div class="meta"><span id="file-info">v1.2.1 · ZIP · 533 KB</span><a id="release" href="https://github.com/acepleiades/SceneZOI-Barrier-Protection/releases/tag/v1.2.1"><span data-i18n="notes">Release notes</span> <svg aria-hidden="true" class="ext"><use href="#external"/></svg></a></div>
+          </div>
+          <p data-i18n="requirements" class="requirements">Requires <a href="https://acepleiades.github.io/SceneZOI/">SceneZOI</a> and <a href="https://www.patreon.com/skyrimaceanimations/posts/hzoi-public-174452155">HZoi</a>. All three are free.</p>
+        </div>
+      </header>
+
+      <section id="controls" class="content two-col">
+        <div class="features">
+          <h2 data-i18n="how">How it works</h2>
+          <p data-i18n="where">During an <strong>Explicit</strong> scene, look for the condom button at the bottom right of the Scene Panel.</p>
+          <ul>
+            <li><span class="feature-icon"><svg aria-hidden="true"><use href="#auto"/></svg></span><div><h3 data-i18n="autoTitle">Automatic protection</h3><p data-i18n="autoBody"><strong>AUTO</strong> turns protection on for vaginal sex, anal sex and supported oral actions.</p></div></li>
+            <li><span class="feature-icon"><svg aria-hidden="true"><use href="#toggle"/></svg></span><div><h3 data-i18n="manualTitle">Manual control</h3><p data-i18n="manualBody">Click the condom button to switch protection <strong>ON</strong> or <strong>OFF</strong> for the current pair. Turn AUTO back on to resume automatic control.</p></div></li>
+            <li><span class="feature-icon"><svg aria-hidden="true"><use href="#people"/></svg></span><div><h3 data-i18n="groupTitle">Group scenes</h3><p data-i18n="groupBody">When several male Zois are eligible, each gets a named control. Scroll the list to find the Zoi you want.</p></div></li>
+          </ul>
+        </div>
+        <div class="gallery-host">
+          <figure class="gallery" aria-label="Scene Panel examples" data-i18n="examples" data-i18n-attribute="aria-label">
+            <div class="gallery-head">
+              <div class="selector" role="radiogroup" aria-label="Male Zois in the scene" data-i18n="groupLabel" data-i18n-attribute="aria-label">
+                <label><input type="radio" name="mode" value="one" checked><svg aria-hidden="true"><use href="#person"/></svg><span data-i18n="one">One male</span></label>
+                <label><input type="radio" name="mode" value="group"><svg aria-hidden="true"><use href="#people"/></svg><span data-i18n="many">Multiple males</span></label>
+              </div>
+              <button class="zoom" type="button" aria-label="Enlarge Scene Panel" title="Enlarge Scene Panel" hidden><svg aria-hidden="true"><use href="#expand"/></svg></button>
+            </div>
+            <!-- Clip the original captures in their own pixel coordinates so UI text and icons stay exact. -->
+            <div class="screens">
+              <img class="one" width="395" height="434" src="site-assets/panel-one.svg" alt="One male Zoi. The pink condom button reads ON, with the AUTO switch below it." data-i18n="oneAlt" data-i18n-attribute="alt">
+              <img class="group" width="384" height="376" src="site-assets/panel-group.svg" alt="Multiple male Zois. A list to the right of the panel shows separate named controls, one OFF and one ON." data-i18n="manyAlt" data-i18n-attribute="alt">
+            </div>
+            <figcaption data-i18n="caption">Scene Panel <span>·</span> Test scenes shown</figcaption>
+          </figure>
+        </div>
+        <dialog aria-label="Enlarged Scene Panel" data-i18n="preview" data-i18n-attribute="aria-label"></dialog>
+      </section>
+
+      <div class="content two-col guide">
+        <section id="install">
+          <h2 data-i18n="install">Installation</h2>
+          <ol>
+            <li><h3 data-i18n="getTitle">Get the required mods</h3><p data-i18n="getBody">Get the latest <a href="https://acepleiades.github.io/SceneZOI/">SceneZOI</a> and <a href="https://www.patreon.com/skyrimaceanimations/posts/hzoi-public-174452155">HZoi content pack</a>. HZoi supplies the mesh materials and skeleton, even if you play scenes from another pack.</p></li>
+            <li><h3 data-i18n="extractTitle">Extract the ZIPs</h3><p data-i18n="extractBody">Close inZOI. Extract all three ZIPs into <code>Documents\inZOI\Mods</code>. When updating, replace the previous mod folder.</p></li>
+            <li><h3 data-i18n="enableTitle">Enable all three mods</h3><p data-i18n="enableBody">Launch inZOI, enable them in <strong>Mod Manager</strong> and load your household. Start a compatible scene through <a href="https://acepleiades.github.io/HZoi-Gameplay/">HZoi Gameplay</a> or the SceneZOI picker.</p></li>
+          </ol>
+        </section>
+        <section id="faq">
+          <h2 data-i18n="faq">FAQ</h2>
+          <details><summary data-i18n="missingQ">Why is the button missing?</summary><p data-i18n="missingA">The controls are hidden in General and Suggestive scenes. Try an Explicit scene with an eligible male Zoi. Check that all three mods are enabled and that <code>mod_manifest.json</code> sits directly inside <code>SceneZOIBarrierProtection_3548FC0E</code>.</p></details>
+          <details><summary data-i18n="visibleQ">Why does it say ON if I can’t see it?</summary><p data-i18n="visibleA">ON shows the setting that gameplay mods read. Clothing can hide the condom. The visible mesh also needs a compatible male Adult body and attachment skeleton.</p></details>
+          <details><summary data-i18n="autoQ">What does AUTO cover?</summary><p data-i18n="autoA">By default, AUTO turns protection on for vaginal sex, anal sex, fellatio, deep throating and penile licking. Other actions default to OFF. Turning AUTO off keeps the current setting.</p></details>
+          <details><summary data-i18n="carryQ">Will my choices carry over?</summary><p data-i18n="carryA">Choices belong to each pair for the session. Manual ON carries over. OFF during vaginal sex carries over too. If you choose OFF during another action, AUTO normally restores protection when vaginal sex begins.</p></details>
+          <details><summary data-i18n="controlQ">Who can I control in a group?</summary><p data-i18n="controlA">You must control one of the two Zois in the pair. The wearer needs a single active partner for you to change that pair’s setting.</p></details>
+          <details><summary data-i18n="pregnancyQ">Does this add pregnancy?</summary><p data-i18n="pregnancyA">Pregnancy is a separate option. <a href="https://github.com/acepleiades/SceneZOI-Pregnancy">SceneZOI Pregnancy</a> lets Zois discuss protection and adds a chance of pregnancy after unprotected vaginal sex.</p></details>
+        </section>
+      </div>
+      <section class="help">
+        <div>
+          <h2 data-i18n="helpTitle">Questions or suggestions?</h2>
+          <p data-i18n="helpBody">Ask on Discord or <a href="https://github.com/acepleiades/SceneZOI-Barrier-Protection/issues/new">open a GitHub issue</a>. For bugs, include your mod versions, the scene, your AUTO setting and <a href="https://github.com/acepleiades/SceneZOI/blob/main/docs/playing.md#report-a-problem">diagnostic logs</a>.</p>
+        </div>
+        <div class="social">
+          <a href="https://discord.gg/RECvhVaRcU"><svg aria-hidden="true"><use href="#chat"/></svg><span data-i18n="discord">Join Discord</span></a>
+          <a href="https://www.patreon.com/skyrimaceanimations"><svg aria-hidden="true"><use href="#heart"/></svg><span data-i18n="patreon">Support on Patreon</span></a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer class="wrap">
+    <span data-i18n="credit">SceneZOI Barrier Protection by <a href="https://github.com/acepleiades">acenetizen</a></span>
+    <div><a href="https://github.com/acepleiades/SceneZOI-Barrier-Protection" data-i18n="source">Source code</a><a href="https://github.com/acepleiades/SceneZOI-Barrier-Protection/releases" data-i18n="releases">All releases</a><a href="https://github.com/acepleiades/SceneZOI-Barrier-Protection/blob/main/LICENSE">GPL-3.0-only</a><a href="https://github.com/acepleiades/SceneZOI-Barrier-Protection/blob/main/CREDITS.txt" data-i18n="credits">Credits</a></div>
+  </footer>
+</body>
+</html>
