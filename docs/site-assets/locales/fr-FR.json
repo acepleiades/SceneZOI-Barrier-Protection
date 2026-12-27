@@ -35,7 +35,7 @@
   "caption": "Panneau de scène {1} Scènes de test",
   "preview": "Panneau de scène agrandi",
   "getTitle": "Téléchargez les mods requis",
-  "getBody": "Téléchargez la dernière version de {1} et le {2:pack de contenu HZoi}. HZoi fournit les matériaux du maillage et le squelette, même si vous utilisez les scènes d’un autre pack.",
+  "getBody": "Téléchargez les dernières versions de {1}, de {2} et du {3:pack de contenu HZoi}. HZoi fournit les matériaux du maillage et le squelette, même si vous utilisez les scènes d’un autre pack.",
   "extractTitle": "Décompressez les fichiers ZIP",
   "extractBody": "Fermez inZOI. Décompressez les trois fichiers ZIP dans {1}. En cas de mise à jour, remplacez le dossier de l’ancienne version du mod.",
   "enableTitle": "Activez les trois mods",

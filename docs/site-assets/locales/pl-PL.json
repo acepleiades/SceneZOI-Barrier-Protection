@@ -35,7 +35,7 @@
   "caption": "Panel sceny {1} Przykłady ze scen testowych",
   "preview": "Powiększony panel sceny",
   "getTitle": "Pobierz wymagane mody",
-  "getBody": "Pobierz najnowszą wersję {1} i {2:pakiet treści HZoi}. HZoi zawiera materiały do modelu 3D i szkielet potrzebne również wtedy, gdy odtwarzasz sceny z innego pakietu.",
+  "getBody": "Pobierz najnowsze wersje {1}, {2} i {3:pakietu treści HZoi}. HZoi zawiera materiały do modelu 3D i szkielet potrzebne również wtedy, gdy odtwarzasz sceny z innego pakietu.",
   "extractTitle": "Rozpakuj pliki ZIP",
   "extractBody": "Zamknij inZOI. Rozpakuj wszystkie trzy pliki ZIP do folderu {1}. Przy aktualizacji zastąp folder z poprzednią wersją moda.",
   "enableTitle": "Włącz wszystkie trzy mody",

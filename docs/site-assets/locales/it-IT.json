@@ -35,7 +35,7 @@
   "caption": "Pannello della scena {1} Scene di prova",
   "preview": "Pannello della scena ingrandito",
   "getTitle": "Scarica le mod necessarie",
-  "getBody": "Scarica l’ultima versione di {1} e il {2:pacchetto di contenuti HZoi}. HZoi fornisce i materiali della mesh e lo scheletro anche quando usi le scene di un altro pacchetto.",
+  "getBody": "Scarica le versioni più recenti di {1}, {2} e del {3:pacchetto di contenuti HZoi}. HZoi fornisce i materiali della mesh e lo scheletro anche quando usi le scene di un altro pacchetto.",
   "extractTitle": "Estrai i file ZIP",
   "extractBody": "Chiudi inZOI. Estrai tutti e tre i file ZIP in {1}. Se stai aggiornando la mod, sostituisci la cartella della versione precedente.",
   "enableTitle": "Attiva tutte e tre le mod",

@@ -35,7 +35,7 @@
   "caption": "Panel de escena {1} Escenas de prueba",
   "preview": "Panel de escena ampliado",
   "getTitle": "Descarga los mods necesarios",
-  "getBody": "Descarga la última versión de {1} y el {2:paquete de contenido HZoi}. HZoi proporciona los materiales de la malla y el esqueleto, incluso si usas escenas de otro paquete.",
+  "getBody": "Descarga las últimas versiones de {1}, {2} y del {3:paquete de contenido HZoi}. HZoi proporciona los materiales de la malla y el esqueleto, incluso si usas escenas de otro paquete.",
   "extractTitle": "Extrae los archivos ZIP",
   "extractBody": "Cierra inZOI. Extrae los tres archivos ZIP en {1}. Si estás actualizando el mod, sustituye la carpeta de la versión anterior.",
   "enableTitle": "Activa los tres mods",

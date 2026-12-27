@@ -35,7 +35,7 @@
   "caption": "Sahne paneli {1} Test sahnelerinden örnekler",
   "preview": "Büyütülmüş sahne paneli",
   "getTitle": "Gerekli modları indirin",
-  "getBody": "{1} ile {2:HZoi içerik paketinin} en güncel sürümlerini indirin. Başka bir paketin sahnelerini oynatsanız bile modelin malzemelerini ve iskeletini HZoi sağlar.",
+  "getBody": "{1}, {2} ve {3:HZoi içerik paketinin} en son sürümlerini indirin. Başka bir paketin sahnelerini oynatsanız bile modelin malzemelerini ve iskeletini HZoi sağlar.",
   "extractTitle": "ZIP dosyalarını çıkarın",
   "extractBody": "inZOI’yi kapatın. Üç ZIP dosyasını da {1} klasörüne çıkarın. Güncelleme yaparken eski mod klasörünü yenisiyle değiştirin.",
   "enableTitle": "Üç modu da etkinleştirin",

@@ -35,7 +35,7 @@
   "caption": "Scènepaneel {1} Voorbeelden uit testscènes",
   "preview": "Vergroot scènepaneel",
   "getTitle": "Download de vereiste mods",
-  "getBody": "Download de nieuwste versie van {1} en het {2:HZoi-contentpakket}. HZoi levert de materialen voor het 3D-model en het skelet, ook als je scènes uit een ander pakket afspeelt.",
+  "getBody": "Download de nieuwste versies van {1}, {2} en het {3:HZoi-contentpakket}. HZoi levert de materialen voor het 3D-model en het skelet, ook als je scènes uit een ander pakket afspeelt.",
   "extractTitle": "Pak de ZIP-bestanden uit",
   "extractBody": "Sluit inZOI. Pak alle drie de ZIP-bestanden uit in {1}. Vervang bij een update de oude map van de mod.",
   "enableTitle": "Schakel alle drie de mods in",

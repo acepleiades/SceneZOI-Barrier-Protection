@@ -35,7 +35,7 @@
   "caption": "Szenenfenster {1} Abbildungen aus Testszenen",
   "preview": "Vergrößertes Szenenfenster",
   "getTitle": "Benötigte Mods herunterladen",
-  "getBody": "Lade die neueste Version von {1} und das {2:HZoi-Inhaltspaket} herunter. HZoi liefert die Materialien für das 3D-Modell und das Skelett, auch wenn du Szenen aus einem anderen Paket abspielst.",
+  "getBody": "Lade jeweils die neueste Version von {1}, {2} und dem {3:HZoi-Inhaltspaket} herunter. HZoi liefert die Materialien für das 3D-Modell und das Skelett, auch wenn du Szenen aus einem anderen Paket abspielst.",
   "extractTitle": "ZIP-Dateien entpacken",
   "extractBody": "Schließe inZOI. Entpacke alle drei ZIP-Dateien nach {1}. Ersetze bei einem Update den bisherigen Mod-Ordner.",
   "enableTitle": "Alle drei Mods aktivieren",

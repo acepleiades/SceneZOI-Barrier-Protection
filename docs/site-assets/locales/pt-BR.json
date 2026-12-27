@@ -35,7 +35,7 @@
   "caption": "Painel da cena {1} Cenas de teste",
   "preview": "Painel da cena ampliado",
   "getTitle": "Baixe os mods necessários",
-  "getBody": "Baixe a versão mais recente do {1} e o {2:pacote de conteúdo HZoi}. O HZoi fornece os materiais da malha e o esqueleto, mesmo quando você usa cenas de outro pacote.",
+  "getBody": "Baixe as versões mais recentes do {1}, do {2} e do {3:pacote de conteúdo HZoi}. O HZoi fornece os materiais da malha e o esqueleto, mesmo quando você usa cenas de outro pacote.",
   "extractTitle": "Extraia os arquivos ZIP",
   "extractBody": "Feche o inZOI. Extraia os três arquivos ZIP para {1}. Se estiver atualizando o mod, substitua a pasta da versão anterior.",
   "enableTitle": "Ative os três mods",
