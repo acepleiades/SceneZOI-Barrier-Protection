@@ -5,6 +5,8 @@
   "delegates": ["scenezoi.pregnancy"],
   "body": "male",
   "rating": "EXPLICIT",
+  "auto_on": ["vaginal_sex"],
+  "auto_rules": true,
   "player_scope": {
     "pair_actions": ["vaginal_sex"],
     "on": "pair",

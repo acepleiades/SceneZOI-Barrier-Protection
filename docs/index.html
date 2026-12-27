@@ -14,9 +14,9 @@
   <link rel="preload" href="site-assets/nunito.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="site-assets/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/svg+xml" href="site-assets/icon.svg">
-  <link rel="stylesheet" href="site-assets/site.css">
-  <script src="site-assets/language.js?v=2" defer></script>
-  <script src="site-assets/site.js" defer></script>
+  <link rel="stylesheet" href="site-assets/site.css?v=4">
+  <script src="site-assets/language.js?v=4" defer></script>
+  <script src="site-assets/site.js?v=4" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -66,8 +66,8 @@
           <h1>Barrier Protection</h1>
           <p data-i18n="lead" class="lead">Add a visible condom to SceneZOI scenes. Choose when to use it or let AUTO follow the action.</p>
           <div class="get">
-            <a id="download-link" href="https://github.com/acepleiades/SceneZOI-Barrier-Protection/releases/download/v1.2.1/SceneZOI-Barrier-Protection-1.2.1.zip" aria-describedby="file-info"><svg aria-hidden="true"><use href="#download"/></svg><span data-i18n="download">Download for Windows</span></a>
-            <div class="meta"><span id="file-info">v1.2.1 · ZIP · 533 KB</span><a id="release" href="https://github.com/acepleiades/SceneZOI-Barrier-Protection/releases/tag/v1.2.1"><span data-i18n="notes">Release notes</span> <svg aria-hidden="true" class="ext"><use href="#external"/></svg></a></div>
+            <a id="download-link" href="https://github.com/acepleiades/SceneZOI-Barrier-Protection/releases/download/v1.3.0/SceneZOI-Barrier-Protection-1.3.0.zip" aria-describedby="file-info"><svg aria-hidden="true"><use href="#download"/></svg><span data-i18n="download">Download for Windows</span></a>
+            <div class="meta"><span id="file-info">v1.3.0 · ZIP · 533 KB</span><a id="release" href="https://github.com/acepleiades/SceneZOI-Barrier-Protection/releases/tag/v1.3.0"><span data-i18n="notes">Release notes</span> <svg aria-hidden="true" class="ext"><use href="#external"/></svg></a></div>
           </div>
           <p data-i18n="requirements" class="requirements">Requires <a href="https://acepleiades.github.io/SceneZOI/">SceneZOI</a> and <a href="https://www.patreon.com/skyrimaceanimations/posts/hzoi-public-174452155">HZoi</a>. All three are free.</p>
         </div>
@@ -78,8 +78,8 @@
           <h2 data-i18n="how">How it works</h2>
           <p data-i18n="where">During an <strong>Explicit</strong> scene, look for the condom button at the bottom right of the Scene Panel.</p>
           <ul>
-            <li><span class="feature-icon"><svg aria-hidden="true"><use href="#auto"/></svg></span><div><h3 data-i18n="autoTitle">Automatic protection</h3><p data-i18n="autoBody"><strong>AUTO</strong> turns protection on for vaginal sex, anal sex and supported oral actions.</p></div></li>
-            <li><span class="feature-icon"><svg aria-hidden="true"><use href="#toggle"/></svg></span><div><h3 data-i18n="manualTitle">Manual control</h3><p data-i18n="manualBody">Click the condom button to switch protection <strong>ON</strong> or <strong>OFF</strong> for the current pair. Turn AUTO back on to resume automatic control.</p></div></li>
+            <li><span class="feature-icon"><svg aria-hidden="true"><use href="#auto"/></svg></span><div><h3 data-i18n="autoTitle">Automatic protection</h3><p data-i18n="autoBody">By default, <strong>AUTO</strong> turns protection on only for vaginal sex. Other mods can change this rule.</p></div></li>
+            <li><span class="feature-icon"><svg aria-hidden="true"><use href="#toggle"/></svg></span><div><h3 data-i18n="manualTitle">Manual control</h3><p data-i18n="manualBody">Click the condom button to choose <strong>ON</strong> or <strong>OFF</strong> for this pair. Your choice takes priority. Turn AUTO back on to apply the current rule.</p></div></li>
             <li><span class="feature-icon"><svg aria-hidden="true"><use href="#people"/></svg></span><div><h3 data-i18n="groupTitle">Group scenes</h3><p data-i18n="groupBody">When several male Zois are eligible, each gets a named control. Scroll the list to find the Zoi you want.</p></div></li>
           </ul>
         </div>
@@ -103,6 +103,42 @@
         <dialog aria-label="Enlarged Scene Panel" data-i18n="preview" data-i18n-attribute="aria-label"></dialog>
       </section>
 
+      <section class="content demo" aria-labelledby="demo-heading" hidden>
+        <div class="demo-head">
+          <h2 id="demo-heading" data-i18n="demoTitle">Try AUTO with one pair</h2>
+          <a href="https://github.com/acepleiades/SceneZOI-Barrier-Protection/blob/main/docs/auto-rules.md"><span data-i18n="demoGuide">AUTO rules for mod authors</span> <svg aria-hidden="true" class="ext"><use href="#external"/></svg></a>
+        </div>
+        <div class="demo-controls">
+          <label><span data-i18n="demoAction">Action</span>
+            <select id="demo-action">
+              <option value="vaginal_sex" data-i18n="demoVaginal">Vaginal sex</option>
+              <option value="anal_sex" data-i18n="demoAnal">Anal sex</option>
+              <option value="fellatio" data-i18n="demoFellatio">Fellatio</option>
+              <option value="deep_throating" data-i18n="demoDeep">Deep throating</option>
+              <option value="penile_licking" data-i18n="demoLicking">Penile licking</option>
+            </select>
+          </label>
+          <label><span data-i18n="demoRule">Example rule</span>
+            <select id="demo-rule">
+              <option value="default" data-i18n="demoDefault">Default</option>
+              <option value="sti" data-i18n="demoSti">STI prevention</option>
+              <option value="pregnancy" data-i18n="demoPregnancy">Known pregnancy</option>
+              <option value="effect" data-i18n="demoEffect">Temporary effect</option>
+            </select>
+          </label>
+          <button id="demo-condom" type="button" aria-pressed="true"><span data-i18n="demoCondom">Condom</span> <b aria-hidden="true">ON</b></button>
+          <button id="demo-auto" type="button" aria-pressed="true">AUTO <b aria-hidden="true">ON</b></button>
+        </div>
+        <p role="status" aria-atomic="true">
+          <span class="demo-state"><span data-i18n="demoCondom">Condom</span> <span id="demo-state">ON</span>. </span>
+          <span data-rule="default" data-i18n="demoDefaultText">Try changing the action. By default, AUTO turns protection on only for vaginal sex.</span>
+          <span data-rule="sti" data-i18n="demoStiText" hidden>In this example, an STI mod turns protection on for all five actions.</span>
+          <span data-rule="pregnancy" data-i18n="demoPregnancyText" hidden>Once the game reveals a pregnancy, SceneZOI Pregnancy turns protection off for vaginal sex. Other actions keep their defaults.</span>
+          <span data-rule="effect" data-i18n="demoEffectText" hidden>This example mod turns protection off for all five actions while the effect lasts.</span>
+          <span data-rule="manual" data-i18n="demoManualText" hidden>Your choice takes priority. Turn AUTO back on to apply the current rule.</span>
+        </p>
+      </section>
+
       <div class="content two-col guide">
         <section id="install">
           <h2 data-i18n="install">Installation</h2>
@@ -116,10 +152,10 @@
           <h2 data-i18n="faq">FAQ</h2>
           <details><summary data-i18n="missingQ">Why is the button missing?</summary><p data-i18n="missingA">The controls are hidden in General and Suggestive scenes. Try an Explicit scene with an eligible male Zoi. Check that all three mods are enabled and that <code>mod_manifest.json</code> sits directly inside <code>SceneZOIBarrierProtection_3548FC0E</code>.</p></details>
           <details><summary data-i18n="visibleQ">Why does it say ON if I can’t see it?</summary><p data-i18n="visibleA">ON shows the setting that gameplay mods read. Clothing can hide the condom. The visible mesh also needs a compatible male Adult body and attachment skeleton.</p></details>
-          <details><summary data-i18n="autoQ">What does AUTO cover?</summary><p data-i18n="autoA">By default, AUTO turns protection on for vaginal sex, anal sex, fellatio, deep throating and penile licking. Other actions default to OFF. Turning AUTO off keeps the current setting.</p></details>
+          <details><summary data-i18n="autoQ">What does AUTO cover?</summary><p data-i18n="autoA">Vaginal sex only by default. You can turn protection on manually for anal sex, fellatio, deep throating and penile licking. Turning AUTO off keeps the current setting.</p></details>
           <details><summary data-i18n="carryQ">Will my choices carry over?</summary><p data-i18n="carryA">Choices belong to each pair for the session. Manual ON carries over. OFF during vaginal sex carries over too. If you choose OFF during another action, AUTO normally restores protection when vaginal sex begins.</p></details>
           <details><summary data-i18n="controlQ">Who can I control in a group?</summary><p data-i18n="controlA">You must control one of the two Zois in the pair. The wearer needs a single active partner for you to change that pair’s setting.</p></details>
-          <details><summary data-i18n="pregnancyQ">Does this add pregnancy?</summary><p data-i18n="pregnancyA">Pregnancy is a separate option. <a href="https://github.com/acepleiades/SceneZOI-Pregnancy">SceneZOI Pregnancy</a> lets Zois discuss protection and adds a chance of pregnancy after unprotected vaginal sex.</p></details>
+          <details><summary data-i18n="pregnancyQ">Does this add pregnancy?</summary><p data-i18n="pregnancyA">Pregnancy is a separate option. <a href="https://acepleiades.github.io/SceneZOI-Pregnancy/">SceneZOI Pregnancy</a> lets Zois discuss protection and adds a chance of pregnancy after unprotected vaginal sex.</p></details>
         </section>
       </div>
       <section class="help">

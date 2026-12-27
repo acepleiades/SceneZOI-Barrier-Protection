@@ -106,7 +106,7 @@ local function reconnect(state)
     send(state, "get_version", {}, function(version)
         local features = version.ok and version.result.features
         if not features or features.panel_action_presentation ~= 1 or features.participant_policy_toggle_scopes ~= 1
-            or features.panel_policy_actions ~= true then
+            or features.panel_policy_actions ~= true or features.participant_auto_rules ~= 1 then
             retry()
             return
         end

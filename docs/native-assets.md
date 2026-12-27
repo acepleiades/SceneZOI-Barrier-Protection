@@ -34,7 +34,7 @@ Copy this checkout's `workspace/lua` into the registered project's workspace.
 Copy `sdk/lua/SceneZOIAddon` from the matching SceneZOI checkout into that
 project's `workspace/lua/B2`.
 
-For the 1.2.1 build use the [matching framework and pack](../README.md#installation).
+Use the [matching framework and pack](../README.md#installation).
 The catalog builder uses the registered project's `Meta/*.mod` file to
 create a new declaration patch. For an isolated staging copy without
 that file or an existing patch, set `workspace/native_version.json` to
@@ -105,7 +105,16 @@ Lua interpreter. The fixture checks registration, explicit-only controls,
 reconciliation with session updates, and recovery after a host restart. It
 mocks the native runtime and the SceneZOI SDK.
 
-In a disposable save with the packaged dependencies, check a compatible
+Run `lua tests/auto-rules.lua` with a matching SceneZOI checkout at
+`../SceneZOI` or set `SCENEZOI_REPO` to its path. This test loads the actual
+policy JSON and framework rule handlers. It checks all five actions, manual
+control, STI coverage, a temporary override and the infertility flag on either Zoi.
+
+In a disposable save with the packaged dependencies, first check that
+AUTO alone selects a condom only during vaginal sex. Repeat with the
+[STI and temporary effect examples](auto-rules.md) enabled. Toggle the
+effect mid-scene and verify that issuing and removing the rule updates the
+button and mesh while AUTO remains active. Check a compatible
 attachment switch in an explicit scene, a two-Zoi scene with no listed
 policy action, and a transition back to a General scene. The controls
 should disappear even if the session still has a policy record. Check

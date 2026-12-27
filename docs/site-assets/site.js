@@ -1,7 +1,7 @@
 "use strict";
 
-let version = "v1.2.1";
-let bytes = 532583;
+let version = "v1.3.0";
+let bytes = 532641;
 
 function showFileInfo() {
   const size = new Intl.NumberFormat(document.documentElement.lang, {
@@ -41,6 +41,58 @@ async function updateRelease() {
   }
 }
 updateRelease();
+
+function setupAutoExample() {
+  const demo = document.querySelector(".demo");
+  const action = demo.querySelector("#demo-action");
+  const rule = demo.querySelector("#demo-rule");
+  const condom = demo.querySelector("#demo-condom");
+  const auto = demo.querySelector("#demo-auto");
+  const state = demo.querySelector("#demo-state");
+  let manual = null;
+
+  function isVaginal() {
+    return action.value === "vaginal_sex";
+  }
+
+  function toggleState(button, on) {
+    button.setAttribute("aria-pressed", String(on));
+    button.querySelector("b").textContent = on ? "ON" : "OFF";
+  }
+
+  function update() {
+    // A manual OFF chosen outside vaginal sex becomes dormant during it.
+    const automatic = !manual || (manual.limited && isVaginal());
+    const recommended = rule.value === "sti" || (rule.value === "default" && isVaginal());
+    const on = automatic ? recommended : manual.on;
+    toggleState(condom, on);
+    toggleState(auto, automatic);
+    state.textContent = on ? "ON" : "OFF";
+    for (const text of demo.querySelectorAll("[data-rule]")) {
+      text.hidden = text.dataset.rule !== (automatic ? rule.value : "manual");
+    }
+  }
+
+  function choose(on) {
+    manual = { on, limited: !on && !isVaginal() };
+    update();
+  }
+
+  action.addEventListener("change", update);
+  rule.addEventListener("change", update);
+  condom.addEventListener("click", () => choose(condom.getAttribute("aria-pressed") !== "true"));
+  auto.addEventListener("click", () => {
+    if (auto.getAttribute("aria-pressed") === "true") {
+      choose(condom.getAttribute("aria-pressed") === "true");
+    } else {
+      manual = null;
+      update();
+    }
+  });
+  update();
+  demo.hidden = false;
+}
+setupAutoExample();
 
 const host = document.querySelector(".gallery-host");
 const preview = host.querySelector(".gallery");

@@ -42,7 +42,8 @@ local function reply(request, result, ok)
     request.client.callbacks.response({request_id=request.id,ok=ok~=false,result=result or {}})
 end
 local function subscribe(bound)
-    reply(latest('get_version'), {features={participant_policy_toggle_scopes=1,panel_action_presentation=1,panel_policy_actions=bound}})
+    reply(latest('get_version'), {features={participant_policy_toggle_scopes=1,panel_action_presentation=1,
+        panel_policy_actions=bound,participant_auto_rules=1}})
     reply(latest('register_integration'))
     reply(latest('subscribe'))
 end
@@ -112,7 +113,13 @@ controlled = 2
 barrier.on_tick(other, other_stat)
 assert(#clients==2 and latest('get_version').owner==characters[2], 'An invalidated native ID must still release its own binding')
 local previous_count = #requests
-reply(latest('get_version'), {features={panel_action_layouts=1,panel_policy_actions=true}})
+reply(latest('get_version'), {features={participant_policy_toggle_scopes=1,panel_action_presentation=1,
+    panel_policy_actions=true}})
+assert(#requests==previous_count, 'A host without AUTO rules must not register controls for an unsupported policy')
+now = now + 6
+barrier.on_tick(other, other_stat)
+previous_count = #requests
+reply(latest('get_version'), {features={panel_action_layouts=1,panel_policy_actions=true,participant_auto_rules=1}})
 assert(#requests==previous_count, 'A mismatched host cannot register unscoped controls')
 now = now + 6
 barrier.on_tick(other, other_stat)
@@ -120,9 +127,9 @@ subscribe(true)
 local active = clients[#clients]
 barrier.on_end(first, first_stat)
 barrier.on_tick(other, other_stat)
-assert(#clients==3, 'Late teardown from a retired owner cannot clear the current binding')
+assert(#clients==4, 'Late teardown from a retired owner cannot clear the current binding')
 active.callbacks.instance_changed('old.host','new.host')
 now = now + 1
 barrier.on_tick(other, other_stat)
-assert(#clients==4 and latest('get_version').owner==characters[2], 'Host restart renegotiates the current owner')
+assert(#clients==5 and latest('get_version').owner==characters[2], 'Host restart renegotiates the current owner')
 print('Barrier Protection passed: out-of-order snapshots, independent wearers, owner unload, host restart and capability checks.')

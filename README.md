@@ -5,13 +5,15 @@ or switch protection on and off from the scene panel.
 
 ## Installation
 
-1. For the **1.2.1** update, use **SceneZOI 1.11.3** and the **HZoi 1.6.1**
-   content pack together. HZoi supplies the shared attachment skeleton and
+1. Install the latest versions of [SceneZOI](https://acepleiades.github.io/SceneZOI/)
+   and the [HZoi content pack](https://www.patreon.com/skyrimaceanimations/posts/hzoi-public-174452155).
+   Barrier Protection 1.3.0 requires SceneZOI 1.17.0 or later for
+   `participant_auto_rules`. If you use [SceneZOI Pregnancy](https://acepleiades.github.io/SceneZOI-Pregnancy/),
+   update it to 1.1.0 or later for the new AUTO rules.
+   HZoi supplies the shared attachment skeleton and
    skin and hair materials, even when another pack provides the scene.
    The separate [HZoi Reference](https://github.com/acepleiades/HZoi-Reference)
    uses placeholder animations and silent audio for authors.
-   [SceneZOI download](https://acepleiades.github.io/SceneZOI/) ·
-   [HZoi download](https://www.patreon.com/skyrimaceanimations/posts/hzoi-public-174452155)
 2. Close inZOI and extract the Windows release ZIP into
    `Documents/inZOI/Mods`. When upgrading, replace the previous
    `SceneZOIBarrierProtection_3548FC0E` folder. Check that `mod_manifest.json`
@@ -37,21 +39,23 @@ or switch protection on and off from the scene panel.
   scoped to non-vaginal activity. On entering a vaginal scene, AUTO normally
   restores protection. With the optional SceneZOI Pregnancy add-on, the
   pair can discuss that earlier choice.
-  [SceneZOI Pregnancy](https://github.com/acepleiades/SceneZOI-Pregnancy)
 
 ## Automatic defaults
 
-| Action IDs | Auto wearer |
-| --- | --- |
-| `vaginal_sex`, `anal_sex` | actor |
-| `fellatio`, `deep_throating`, `penile_licking` | target |
+| Action IDs | Wearer | Built-in AUTO |
+| --- | --- | --- |
+| `vaginal_sex` | actor | ON |
+| `anal_sex` | actor | OFF |
+| `fellatio`, `deep_throating`, `penile_licking` | target | OFF |
 
-AUTO uses the current action and its roles. Other actions default to OFF.
-SceneZOI Pregnancy can set an OFF default for a pair after the game reveals
-a pregnancy. A manual choice takes precedence. Changing partners uses the
+AUTO turns protection on for vaginal sex even without Pregnancy installed.
+Other mods can change AUTO for any of the actions above. For example,
+SceneZOI Pregnancy can switch it off for vaginal sex after the game reveals
+a pregnancy. An STI mod can still request protection for the same pair.
+Manual choices and agreements take precedence. Changing partners uses the
 new pair's settings. If a wearer has several simultaneous partners, all
 of their choices must agree for a shared override to apply. Otherwise the
-wearer follows the action's automatic setting.
+wearer follows AUTO, which chooses ON if any current contact calls for it.
 
 **Why can the switch say ON without a visible condom?** The protected
 mesh replaces an existing compatible attachment. The wearer must match
@@ -60,6 +64,10 @@ attachment's skeleton and can keep the pack's original mesh on a mismatch.
 The button still reports the protection state that gameplay mods read.
 
 ## Integration
+
+To change the automatic setting, see [AUTO rules for gameplay mods](docs/auto-rules.md).
+The examples cover STI prevention, temporary reckless behavior and encounters
+with a Zoi who cannot conceive or cause a pregnancy.
 
 Read the `participant_policies["barrier_protection.external"]` snapshot on
 the `node_entered` or `task_completed` event you are evaluating. Its
@@ -86,13 +94,15 @@ end
 Clothing and native mesh readiness also affect what the player sees.
 To check whether a pair-specific choice is active, look up
 `active_pair_scopes[partnerId]` and the corresponding
-`pair_scopes[partnerId]` receipt when present. The wearer's switch alone
-cannot identify a partner's decision.
+`pair_scopes[partnerId]` receipt when present. For a manual OFF that applies
+only outside vaginal sex, check `active_action_scopes[partnerId]` and
+`action_scopes[partnerId]`. A stored choice may be inactive on the current action.
 
 The [policy declaration](packs/barrier/external.json) authorizes SceneZOI
-Pregnancy (`scenezoi.pregnancy`) as its only delegate. Pregnancy can request a
-change for the pair after an agreement. Barrier Protection owns the policy
-and the player's controls. A request can take time to apply, so wait for the
+Pregnancy (`scenezoi.pregnancy`) as its only delegate for explicit decisions
+after an agreement. Other registered mods can contribute AUTO rules.
+Barrier Protection owns the policy and the player's controls.
+A request can take time to apply, so wait for the
 committed state before applying a consequence.
 [Pregnancy's event handling](https://github.com/acepleiades/SceneZOI-Pregnancy/blob/main/workspace/lua/B2/SceneZOIPregnancy/Observer.lua) ·
 [Participant action policies](https://github.com/acepleiades/SceneZOI/blob/main/docs/addons.md#participant-action-policies)
@@ -110,10 +120,8 @@ committed state before applying a consequence.
   variant uses shared crotch coverage and HZoi's compatible skeleton and
   material profile. [Native assets and build guide](docs/native-assets.md)
 
-SceneZOI 1.10.0 introduced `panel_action_presentation` and
-`participant_policy_toggle_scopes`. The add-on also checks
-`panel_policy_actions` before registering its controls. Use the
-[installation versions](#installation) for the current pack and scene rules.
+The add-on checks `panel_action_presentation`, `participant_policy_toggle_scopes`,
+`panel_policy_actions` and `participant_auto_rules` before registering its controls.
 
 ## License and credits
 
